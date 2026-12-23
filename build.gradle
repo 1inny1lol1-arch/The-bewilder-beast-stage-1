@@ -1,0 +1,21 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.78'
+}
+version = '0.1.0'
+group = 'com.example'
+base { archivesName = 'bewilderbeast' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = '21.1.268'
+    runs {
+        client { client() }
+        server { server() }
+    }
+    mods { bewilderbeast { sourceSet sourceSets.main } }
+}
+dependencies {
+    // Put the Book of Dragons and FAUNA Engine jars in the libs folder
+    runtimeOnly fileTree(dir: 'libs', include: '*.jar')
+}
